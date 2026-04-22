@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planetary Life Career Unlocking Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        starwars: {
+                            black: '#000000',
+                            dark: '#0a0a0a',
+                            yellow: '#FFE81F',
+                            white: '#FFFFFF',
+                            blue: '#4A90E2',
+                            green: '#00FF00',
+                            red: '#FF0000'
+                        }
+                    },
+                    fontFamily: {
+                        starwars: ['Franklin Gothic Medium', 'Arial Narrow', 'Arial', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'crawl': 'crawl 60s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 5px rgba(255, 232, 31, 0.5)' },
+                            '100%': { boxShadow: '0 0 20px rgba(255, 232, 31, 0.8), 0 0 30px rgba(255, 232, 31, 0.6)' },
+                        },
+                        crawl: {
+                            '0%': { transform: 'translateY(0)' },
+                            '100%': { transform: 'translateY(-100vh)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow-starwars {
+                text-shadow: 0 0 10px rgba(255, 232, 31, 0.7);
+            }
+            .bg-gradient-starwars {
+                background: linear-gradient(135deg, #000000 0%, #0a0a0a 50%, #1a1a1a 100%);
+            }
+            .glass-effect-starwars {
+                background: rgba(0, 0, 0, 0.7);
+                backdrop-filter: blur(10px);
+                border: 2px solid rgba(255, 232, 31, 0.5);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 15px 30px rgba(255, 232, 31, 0.3);
+            }
+            .placeholder-dark::placeholder {
+                color: #1f2937;
+            }
+            .was-validated input:invalid,
+            .was-validated select:invalid {
+                border-color: #dc2626;
+            }
+            .was-validated input:invalid:focus,
+            .was-validated select:invalid:focus {
+                border-color: #dc2626;
+                box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+            }
+            /* 下拉菜单样式 */
+            select {
+                appearance: none;
+                background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFE81F" viewBox="0 0 16 16"><path d="M8 11L3 6h10L8 11z"/></svg>');
+                background-repeat: no-repeat;
+                background-position: right 12px center;
+                background-size: 16px;
+            }
+            select option {
+                background-color: #1a1a1a;
+                color: #FFFFFF;
+                padding: 8px 12px;
+            }
+            select option:hover {
+                background-color: rgba(255, 232, 31, 0.2);
+            }
+            select option:checked {
+                background-color: rgba(255, 232, 31, 0.3);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-starwars min-h-screen font-starwars text-white overflow-x-hidden">
+    <!-- 粒子背景 -->
+    <div id="particles-js" class="fixed top-0 left-0 w-full h-full z-0"></div>
+    
+    <!-- 主容器 -->
+    <div class="relative z-10 min-h-screen flex flex-col">
+        <!-- 导航栏 -->
+        <nav class="glass-effect-starwars py-4 px-6">
+            <div class="container mx-auto flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fa fa-globe text-starwars-yellow text-2xl"></i>
+                    <h1 class="text-xl md:text-2xl font-bold">Planetary Life Career Unlocking Platform</h1>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#" class="hover:text-starwars-yellow transition-colors duration-300">Home</a>
+                    <a href="#" class="hover:text-starwars-yellow transition-colors duration-300">About Us</a>
+                    <a href="#" class="hover:text-starwars-yellow transition-colors duration-300">Career Guide</a>
+                    <a href="#" class="hover:text-starwars-yellow transition-colors duration-300">Contact Support</a>
+                </div>
+                <button class="md:hidden text-2xl">
+                    <i class="fa fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- 主要内容区域 -->
+        <main class="flex-grow container mx-auto px-4 py-8 md:py-16">
+            <!-- 步骤1: 欢迎页面 -->
+            <section id="welcome-section" class="flex flex-col items-center justify-center min-h-[70vh] text-center">
+                <div class="animate-float mb-8">
+                    <i class="fa fa-star-o text-starwars-yellow text-6xl md:text-8xl"></i>
+                </div>
+                <h2 class="text-3xl md:text-5xl font-bold mb-6 text-shadow-starwars">Welcome to the Planetary Life Career Unlocking Platform</h2>
+                <p class="text-lg md:text-xl max-w-2xl mb-8 text-starwars-white/80">
+                    On your 18th birthday, you will unlock your exclusive life career. This is the mission bestowed upon you by planetary civilization,
+                    and the beginning of a new chapter in your life journey.
+                </p>
+                <div class="glass-effect-starwars rounded-xl p-6 md:p-8 max-w-md w-full card-hover">
+                    <h3 class="text-xl font-semibold mb-4 text-starwars-yellow">Verify Your Identity</h3>
+                    <form id="birthday-form" class="space-y-4">
+                        <div>
+                            <label class="block text-left mb-2 text-sm">Please enter your date of birth (YEAR/MONTH/DAY)</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="birthday-year" placeholder="YEAR" maxlength="4" class="w-1/3 px-4 py-2 rounded-lg bg-white/10 border border-white/20 focus:border-starwars-yellow focus:outline-none transition-colors text-center text-white placeholder-dark" required>
+                                <input type="text" id="birthday-month" placeholder="MONTH" maxlength="2" class="w-1/3 px-4 py-2 rounded-lg bg-white/10 border border-white/20 focus:border-starwars-yellow focus:outline-none transition-colors text-center text-white placeholder-dark" required>
+                                <input type="text" id="birthday-day" placeholder="DAY" maxlength="2" class="w-1/3 px-4 py-2 rounded-lg bg-white/10 border border-white/20 focus:border-starwars-yellow focus:outline-none transition-colors text-center text-white placeholder-dark" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-starwars-blue to-starwars-blue hover:from-starwars-blue hover:to-starwars-blue text-white font-bold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105">
+                            Verify and Continue
+                        </button>
+                    </form>
+                    <p id="error-message" class="text-red-400 mt-4 hidden">Sorry, you must be at least 18 years old to unlock your life career. Please visit again when you turn 18.</p>
+                </div>
+            </section>
+            
+            <!-- 步骤2: 信息输入页面 (默认隐藏) -->
+            <section id="info-section" class="hidden flex flex-col items-center justify-center min-h-[70vh]">
+                <div class="glass-effect-starwars rounded-xl p-6 md:p-8 max-w-2xl w-full card-hover">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-6 text-center text-starwars-yellow">Please Fill in Your Personal Information</h2>
+                    <p class="text-center mb-8 text-starwars-white/80">
+                        This information will be used to match you with the most suitable life career. All information will be stored encrypted and used only for career matching.
+                    </p>
+                    <form id="info-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-left mb-2 text-sm">Full Name</label>
+                                <input type="text" id="name" class="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 focus:border-starwars-yellow focus:outline-none transition-colors text-white" required>
+                            </div>
+                            <div>
+                                <label for="birth-region" class="block text-left mb-2 text-sm">Planetary Birth Region</label>
+                                <select id="birth-region" class="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 focus:border-starwars-yellow focus:outline-none transition-colors text-white" required>
+                                    <option value="">Please select a region</option>
+                                    <option value="alpha">Alpha Sector (TAI WAI)</option>
+                                    <option value="beta">Beta Sector (SHA TIN)</option>
+                                    <option value="gamma">Gamma Sector (KOWLOON CITY)</option>
+                                    <option value="delta">Delta Sector (SHAM SHUI PO)</option>
+                                    <option value="epsilon">Epsilon Sector (YAU TSIM MONG REGION)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="id-code" class="block text-left mb-2 text-sm">Planetary Identification Code</label>
+                            <input type="text" id="id-code" placeholder="e.g. 12345678" pattern="[0-9]{8}" class="w-full px-4 py-2 rounded-lg bg-white/10 border border-white/20 focus:border-starwars-yellow focus:outline-none transition-colors text-white placeholder-dark" required>
+                            <p class="text-xs text-starwars-white/60 mt-1">Format: 8-digit number</p>
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-starwars-yellow to-starwars-yellow hover:from-starwars-yellow hover:to-starwars-yellow text-starwars-black font-bold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105">
+                            Unlock My Life Career
+                        </button>
+                    </form>
+                </div>
+            </section>
+            
+            <!-- 步骤3: 加载页面 (默认隐藏) -->
+            <section id="loading-section" class="hidden flex flex-col items-center justify-center min-h-[70vh] text-center">
+                <div class="mb-8">
+                    <div class="w-24 h-24 border-4 border-starwars-yellow border-t-transparent rounded-full animate-spin mx-auto mb-6"></div>
+                    <h2 class="text-2xl md:text-3xl font-bold text-starwars-yellow">Matching Your Life Career...</h2>
+                </div>
+                <p class="text-lg max-w-xl text-starwars-white/80">
+                    The system is generating your exclusive life career based on the inheritance rules of planetary civilization,
+                    your potential traits, and the development needs of the planet. Please wait...
+                </p>
+                <div class="mt-12 w-full max-w-md">
+                    <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-r from-starwars-blue to-starwars-blue w-0 transition-all duration-1000"></div>
+                    </div>
+                    <p id="progress-text" class="mt-2 text-sm text-starwars-white/60">0%</p>
+                </div>
+            </section>
+            
+            <!-- 步骤4: 职业结果页面 (默认隐藏) -->
+            <section id="result-section" class="hidden">
+                <div class="text-center mb-12">
+                    <div class="inline-block mb-6 animate-glow p-4 rounded-full bg-starwars-yellow/20">
+                        <i id="career-icon" class="fa fa-rocket text-starwars-yellow text-5xl"></i>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4 text-shadow-starwars">Congratulations! Your Life Career Has Been Unlocked</h2>
+                    <p class="text-lg text-starwars-white/80">This is the mission bestowed upon you by planetary civilization. May you shine in your career.</p>
+                </div>
+                
+                <!-- 用户信息 -->
+                <div class="glass-effect-starwars rounded-xl p-4 md:p-6 max-w-4xl mx-auto mb-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-center">
+                        <div>
+                            <p class="text-sm text-starwars-white/60 mb-1">Name</p>
+                            <p id="user-name" class="text-xl font-bold text-starwars-yellow">User Name</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-starwars-white/60 mb-1">Identification Code</p>
+                            <p id="user-id" class="text-xl font-bold text-starwars-yellow">ID Code</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-effect-starwars rounded-xl p-6 md:p-8 max-w-4xl mx-auto card-hover mb-8">
+                    <div class="text-center mb-8">
+                        <h3 id="career-name" class="text-2xl md:text-3xl font-bold text-starwars-yellow mb-2">Interstellar Explorer</h3>
+                        <p id="career-tagline" class="text-lg italic text-starwars-white/70">Explore the unknown, expand the boundaries of civilization</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <h4 class="text-xl font-semibold mb-4 flex items-center">
+                                <i class="fa fa-briefcase text-starwars-yellow mr-2"></i>
+                                Core Responsibilities
+                            </h4>
+                            <ul id="core-responsibilities" class="space-y-2 text-starwars-white/90">
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-starwars-yellow mr-2 mt-1"></i>
+                                    <span>Pilot interstellar spacecraft to explore undeveloped galaxies and planets</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-starwars-yellow mr-2 mt-1"></i>
+                                    <span>Collect extraterrestrial resource samples and scientific data</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-starwars-yellow mr-2 mt-1"></i>
+                                    <span>Establish outposts and maintain interstellar communication systems</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-check-circle text-starwars-yellow mr-2 mt-1"></i>
+                                    <span>Record and report discoveries and anomalies during exploration</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-semibold mb-4 flex items-center">
+                                <i class="fa fa-user-circle text-starwars-yellow mr-2"></i>
+                                Adaptive Traits
+                            </h4>
+                            <ul id="adaptive-traits" class="space-y-2 text-starwars-white/90">
+                                <li class="flex items-start">
+                                    <i class="fa fa-star text-starwars-yellow mr-2 mt-1"></i>
+                                    <span>Strong curiosity and exploratory spirit</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-star text-starwars-yellow mr-2 mt-1"></i>
+                                    <span>Excellent adaptability and problem-solving skills</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-star text-starwars-yellow mr-2 mt-1"></i>
+                                    <span>Good teamwork spirit</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa fa-star text-starwars-yellow mr-2 mt-1"></i>
+                                    <span>Calm and composed under pressure</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t border-white/10 pt-6">
+                        <h4 class="text-xl font-semibold mb-4 flex items-center">
+                            <i class="fa fa-globe text-starwars-yellow mr-2"></i>
+                                Planetary Mission
+                            </h4>
+                        <p id="professional-mission" class="text-starwars-white/90 leading-relaxed">
+                            As an Interstellar Explorer, you will be the vanguard of planetary civilization, embarking on a journey to the unknown universe.
+                            Your mission is to expand the boundaries of our civilization, discover new homes and resources, and pave the way for future generations.
+                            Your courage and exploratory spirit will inspire countless people, and your name will be engraved in the history of planetary civilization.
+                            May the stars guide your path, and may your journey of exploration be filled with wonders and discoveries.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col md:flex-row justify-center items-center gap-4 mb-12">
+                    <button id="save-btn" class="flex items-center justify-center bg-gradient-to-r from-starwars-blue to-starwars-blue hover:from-starwars-blue hover:to-starwars-blue text-white font-bold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 w-full md:w-auto">
+                        <i class="fa fa-download mr-2"></i>
+                        Save Results
+                    </button>
+                    <button id="share-btn" class="flex items-center justify-center bg-gradient-to-r from-green-500 to-teal-500 hover:from-teal-500 hover:to-green-500 text-white font-bold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 w-full md:w-auto">
+                        <i class="fa fa-share-alt mr-2"></i>
+                        Share to Planetary Social Platform
+                    </button>
+                    <button id="certificate-btn" class="flex items-center justify-center bg-gradient-to-r from-starwars-yellow to-starwars-yellow hover:from-starwars-yellow hover:to-starwars-yellow text-starwars-black font-bold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 w-full md:w-auto">
+                        <i class="fa fa-certificate mr-2"></i>
+                        Generate Commemorative Certificate
+                    </button>
+                </div>
+            </section>
+            
+            <!-- 步骤5: 证书页面 (默认隐藏) -->
+            <section id="certificate-section" class="hidden">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-4 text-shadow-starwars">Career Unlocking Commemorative Certificate</h2>
+                    <p class="text-starwars-white/80">This is an important moment of your adulthood and the starting point of your career</p>
+                </div>
+                
+                <div id="certificate" class="bg-white text-starwars-black rounded-xl p-8 md:p-12 max-w-3xl mx-auto shadow-2xl mb-8 relative overflow-hidden">
+                    <!-- 装饰边框 -->
+                    <div class="absolute top-0 left-0 w-full h-4 bg-gradient-to-r from-starwars-blue via-starwars-blue to-starwars-yellow"></div>
+                    <div class="absolute bottom-0 left-0 w-full h-4 bg-gradient-to-r from-starwars-yellow via-starwars-blue to-starwars-blue"></div>
+                    <div class="absolute top-0 left-0 h-full w-4 bg-gradient-to-b from-starwars-blue via-starwars-blue to-starwars-yellow"></div>
+                    <div class="absolute top-0 right-0 h-full w-4 bg-gradient-to-b from-starwars-blue via-starwars-blue to-starwars-yellow"></div>
+                    
+                    <div class="text-center mb-8">
+                        <i class="fa fa-globe text-starwars-blue text-4xl mb-4"></i>
+                        <h3 class="text-2xl md:text-3xl font-bold text-starwars-blue mb-2">Planetary Life Career Unlocking Certificate</h3>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <p class="text-lg mb-6">This is to certify that</p>
+                        <p id="cert-name" class="text-2xl font-bold text-starwars-blue mb-6">Name</p>
+                        <p class="text-lg mb-6">
+                            Having reached the age of 18 on <span id="cert-date" class="font-semibold">April 21, 2026</span>,
+                            has successfully unlocked the exclusive life career of:
+                        </p>
+                        <p id="cert-career" class="text-2xl font-bold text-starwars-yellow mb-6 text-center">Interstellar Explorer</p>
+                        <p class="text-lg leading-relaxed mb-8">
+                            May you fully utilize your talents and abilities in your future career,
+                            and contribute to the development and prosperity of planetary civilization.
+                            Your mission is glorious and great. May your life journey be filled with achievements and joy.
+                        </p>
+                    </div>
+                    
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <p class="text-sm text-gray-600">Planetary Career Administration</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="mb-2">
+                                <i class="fa fa-star text-starwars-yellow"></i>
+                                <i class="fa fa-star text-starwars-yellow"></i>
+                                <i class="fa fa-star text-starwars-yellow"></i>
+                            </div>
+                            <p id="cert-id" class="text-sm text-gray-600">Certificate No.: PLC-2026-XXXXX</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col md:flex-row justify-center items-center gap-4">
+                    <button id="download-cert-btn" class="flex items-center justify-center bg-gradient-to-r from-starwars-blue to-starwars-blue hover:from-starwars-blue hover:to-starwars-blue text-white font-bold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 w-full md:w-auto">
+                        <i class="fa fa-download mr-2"></i>
+                        Download Certificate
+                    </button>
+                    <button id="back-to-result-btn" class="flex items-center justify-center bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 w-full md:w-auto">
+                        <i class="fa fa-arrow-left mr-2"></i>
+                        Back to Results
+                    </button>
+                </div>
+            </section>
+        </main>
+        
+        <!-- 页脚 -->
+        <footer class="glass-effect-starwars py-6 px-6 mt-12">
+            <div class="container mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="mb-4 md:mb-0">
+                        <div class="flex items-center space-x-2 mb-2">
+                            <i class="fa fa-globe text-starwars-yellow"></i>
+                            <span class="font-bold">Planetary Life Career Unlocking Platform</span>
+                        </div>
+                        <p class="text-sm text-starwars-white/60">© 2026 Planetary Career Administration. All rights reserved.</p>
+                    </div>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-starwars-white/60 hover:text-starwars-yellow transition-colors">
+                            <i class="fa fa-shield"></i>
+                            <span class="ml-1">Privacy Policy</span>
+                        </a>
+                        <a href="#" class="text-starwars-white/60 hover:text-starwars-yellow transition-colors">
+                            <i class="fa fa-file-text-o"></i>
+                            <span class="ml-1">Terms of Use</span>
+                        </a>
+                        <a href="#" class="text-starwars-white/60 hover:text-starwars-yellow transition-colors">
+                            <i class="fa fa-question-circle"></i>
+                            <span class="ml-1">Help Center</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        // 粒子背景初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set custom validation messages in English
+            const requiredInputs = document.querySelectorAll('input[required], select[required]');
+            requiredInputs.forEach(input => {
+                input.addEventListener('invalid', function(e) {
+                    e.preventDefault();
+                    if (this.validity.valueMissing) {
+                        this.setCustomValidity('Please fill out this field.');
+                    } else if (this.validity.patternMismatch) {
+                        this.setCustomValidity('Please match the requested format.');
+                    } else {
+                        this.setCustomValidity('');
+                    }
+                });
+                
+                input.addEventListener('input', function() {
+                    this.setCustomValidity('');
+                });
+            });
+            
+            particlesJS('particles-js', {
+                "particles": {
+                    "number": {
+                        "value": 80,
+                        "density": {
+                            "enable": true,
+                            "value_area": 800
+                        }
+                    },
+                    "color": {
+                        "value": "#ffffff"
+                    },
+                    "shape": {
+                        "type": "circle",
+                        "stroke": {
+                            "width": 0,
+                            "color": "#000000"
+                        }
+                    },
+                    "opacity": {
+                        "value": 0.5,
+                        "random": true,
+                        "anim": {
+                            "enable": true,
+                            "speed": 1,
+                            "opacity_min": 0.1,
+                            "sync": false
+                        }
+                    },
+                    "size": {
+                        "value": 3,
+                        "random": true,
+                        "anim": {
+                            "enable": true,
+                            "speed": 2,
+                            "size_min": 0.1,
+                            "sync": false
+                        }
+                    },
+                    "line_linked": {
+                        "enable": true,
+                        "distance": 150,
+                        "color": "#ffffff",
+                        "opacity": 0.2,
+                        "width": 1
+                    },
+                    "move": {
+                        "enable": true,
+                        "speed": 1,
+                        "direction": "none",
+                        "random": false,
+                        "straight": false,
+                        "out_mode": "out",
+                        "bounce": false,
+                        "attract": {
+                            "enable": false,
+                            "rotateX": 600,
+                            "rotateY": 1200
+                        }
+                    }
+                },
+                "interactivity": {
+                    "detect_on": "canvas",
+                    "events": {
+                        "onhover": {
+                            "enable": true,
+                            "mode": "grab"
+                        },
+                        "onclick": {
+                            "enable": true,
+                            "mode": "push"
+                        },
+                        "resize": true
+                    },
+                    "modes": {
+                        "grab": {
+                            "distance": 140,
+                            "line_linked": {
+                                "opacity": 0.5
+                            }
+                        },
+                        "push": {
+                            "particles_nb": 4
+                        }
+                    }
+                },
+                "retina_detect": true
+            });
+            
+            // 职业数据
+            const careers = [
+                {
+                    name: "Interstellar Explorer",
+                    tagline: "Explore the unknown, expand the boundaries of civilization",
+                    icon: "fa-rocket",
+                    responsibilities: [
+                        "Pilot interstellar spacecraft to explore undeveloped galaxies and planets",
+                        "Collect extraterrestrial resource samples and scientific data",
+                        "Establish outposts and maintain interstellar communication systems",
+                        "Record and report discoveries and anomalies during exploration"
+                    ],
+                    traits: [
+                        "Strong curiosity and exploratory spirit",
+                        "Excellent adaptability and problem-solving skills",
+                        "Good teamwork spirit",
+                        "Calm and composed under pressure"
+                    ],
+                    mission: "As an Interstellar Explorer, you will be the vanguard of planetary civilization, embarking on a journey to the unknown universe. Your mission is to expand the boundaries of our civilization, discover new homes and resources, and pave the way for future generations. Your courage and exploratory spirit will inspire countless people, and your name will be engraved in the history of planetary civilization. May the stars guide your path, and may your journey of exploration be filled with wonders and discoveries."
+                },
+                {
+                    name: "Ecology Guardian",
+                    tagline: "Protect life, maintain ecological balance",
+                    icon: "fa-leaf",
+                    responsibilities: [
+                        "Monitor and protect planetary ecosystems",
+                        "Research and restore damaged natural environments",
+                        "Manage sustainable use of natural resources",
+                        "Educate the public about environmental protection"
+                    ],
+                    traits: [
+                        "Love and respect for nature",
+                        "Keen observation and analytical skills",
+                        "Patience and perseverance",
+                        "Strong sense of responsibility and mission"
+                    ],
+                    mission: "As an Ecology Guardian, you will become the protector of the planet, shouldering the heavy responsibility of protecting our home. Your mission is to maintain ecological balance, protect biodiversity, and ensure the sustainable use of natural resources. Your work will directly affect the future of our planet, leaving a beautiful and healthy home for future generations. May you live in harmony with nature, and may your protection make the tree of life evergreen."
+                },
+                {
+                    name: "Quantum Engineer",
+                    tagline: "Harness quantum power, create technological miracles",
+                    icon: "fa-cogs",
+                    responsibilities: [
+                        "Design and develop quantum computing systems",
+                        "Research quantum communication and encryption technologies",
+                        "Optimize quantum algorithms and applications",
+                        "Maintain and upgrade quantum infrastructure"
+                    ],
+                    traits: [
+                        "Excellent logical thinking and mathematical abilities",
+                        "Innovative spirit and ability to solve complex problems",
+                        "Passion for science and technology",
+                        "Rigorous and meticulous work attitude"
+                    ],
+                    mission: "As a Quantum Engineer, you will stand at the forefront of technology, exploring the mysteries of the quantum world. Your mission is to advance the development of quantum technology, develop innovative applications that change the world, and solve problems that traditional technologies cannot. Your work will lead the next technological revolution, bringing unprecedented progress to planetary civilization. May your wisdom illuminate the future of technology, and may your creations change the world."
+                },
+                {
+                    name: "Cultural Heritage Steward",
+                    tagline: "Inherit civilization, connect past and future",
+                    icon: "fa-book",
+                    responsibilities: [
+                        "Collect, organize and protect planetary cultural heritage",
+                        "Research and interpret the history and art of ancient civilizations",
+                        "Inherit and promote traditional skills and culture",
+                        "Promote exchange and understanding between different cultures"
+                    ],
+                    traits: [
+                        "Deep interest in history and culture",
+                        "Excellent memory and communication skills",
+                        "Respect and appreciation for diverse cultures",
+                        "Patient and meticulous research spirit"
+                    ],
+                    mission: "As a Cultural Heritage Steward, you will become a messenger of civilization, shouldering the important task of inheriting and promoting planetary culture. Your mission is to protect our cultural heritage, allow ancient wisdom and art to continue, and promote exchange and integration between different cultures. Your work will help us remember the past, understand the present, and look forward to the future. May your efforts make the light of civilization shine forever, and may the bonds of culture connect every heart."
+                },
+                {
+                    name: "Interstellar Medical Officer",
+                    tagline: "Heal the wounded, protect life and health",
+                    icon: "fa-heartbeat",
+                    responsibilities: [
+                        "Provide medical services to interstellar travelers and colonists",
+                        "Research and treat diseases caused by extraterrestrial environments",
+                        "Develop medical technologies adapted to space environments",
+                        "Maintain interstellar medical systems and facilities"
+                    ],
+                    traits: [
+                        "Strong compassion and humanitarian spirit",
+                        "Excellent medical knowledge and skills",
+                        "Ability to remain calm under pressure",
+                        "Good communication and interpersonal skills"
+                    ],
+                    mission: "As an Interstellar Medical Officer, you will become a guardian of life, whether on Earth or in distant galaxies. Your mission is to heal the wounded, alleviate suffering, and protect the health and dignity of every life. You will face various unknown medical challenges and save countless lives with your knowledge and skills. May your kindness warm every patient, and may your hands bring hope and recovery."
+                },
+                {
+                    name: "Septic Tank Cleaner",
+                    tagline: "Ensure sanitation, maintain clean environment",
+                    icon: "fa-tint",
+                    responsibilities: [
+                        "Clean and maintain septic tanks",
+                        "Remove and dispose of waste properly",
+                        "Inspect and repair septic system components",
+                        "Ensure compliance with environmental regulations"
+                    ],
+                    traits: [
+                        "Strong physical stamina",
+                        "Ability to work in challenging environments",
+                        "Attention to detail",
+                        "Commitment to public health"
+                    ],
+                    mission: "As a Septic Tank Cleaner, you play a vital role in maintaining public health and environmental sanitation. Your mission is to ensure that septic systems function properly, preventing contamination and ensuring clean living conditions for communities. Your work, though often unseen, is essential for the well-being of society. May your dedication keep our environment clean and healthy."
+                },
+                {
+                    name: "Sewer Maintenance Technician",
+                    tagline: "Keep the flow, prevent blockages",
+                    icon: "fa-plug",
+                    responsibilities: [
+                        "Clear blocked sewer lines",
+                        "Inspect and repair sewer systems",
+                        "Maintain drainage infrastructure",
+                        "Respond to emergency sewer issues"
+                    ],
+                    traits: [
+                        "Problem-solving skills",
+                        "Physical strength and agility",
+                        "Ability to work in confined spaces",
+                        "Emergency response capabilities"
+                    ],
+                    mission: "As a Sewer Maintenance Technician, you are the unsung hero who keeps our cities functioning. Your mission is to ensure that sewage systems flow smoothly, preventing backups and environmental hazards. Your work is essential for public health and the proper functioning of urban infrastructure. May your efforts keep our communities clean and safe."
+                },
+                {
+                    name: "Waste Collection Worker",
+                    tagline: "Keep our communities clean",
+                    icon: "fa-trash",
+                    responsibilities: [
+                        "Collect household and commercial waste",
+                        "Transport waste to designated facilities",
+                        "Operate waste collection vehicles",
+                        "Maintain clean collection routes"
+                    ],
+                    traits: [
+                        "Reliability and punctuality",
+                        "Physical stamina",
+                        "Attention to detail",
+                        "Commitment to public service"
+                    ],
+                    mission: "As a Waste Collection Worker, you are on the front lines of maintaining clean and healthy communities. Your mission is to ensure that waste is collected and disposed of properly, preventing litter and environmental pollution. Your daily efforts directly contribute to the quality of life in our neighborhoods. May your work keep our communities beautiful and sustainable."
+                },
+                {
+                    name: "Landfill Operator",
+                    tagline: "Manage waste responsibly",
+                    icon: "fa-recycle",
+                    responsibilities: [
+                        "Operate landfill equipment and machinery",
+                        "Manage waste disposal and compaction",
+                        "Monitor environmental compliance",
+                        "Implement landfill safety protocols"
+                    ],
+                    traits: [
+                        "Mechanical aptitude",
+                        "Environmental awareness",
+                        "Safety consciousness",
+                        "Ability to work in various weather conditions"
+                    ],
+                    mission: "As a Landfill Operator, you play a crucial role in waste management and environmental protection. Your mission is to ensure that waste is disposed of in a safe, efficient, and environmentally responsible manner. Your work helps minimize the environmental impact of waste and contributes to a more sustainable future. May your efforts protect our environment for generations to come."
+                },
+                {
+                    name: "Animal Carcass Disposal Specialist",
+                    tagline: "Handle sensitive tasks with care",
+                    icon: "fa-paw",
+                    responsibilities: [
+                        "Collect and transport animal remains",
+                        "Ensure proper and sanitary disposal",
+                        "Follow biohazard safety protocols",
+                        "Coordinate with veterinary services"
+                    ],
+                    traits: [
+                        "Emotional resilience",
+                        "Attention to safety procedures",
+                        "Compassion and professionalism",
+                        "Ability to work in challenging conditions"
+                    ],
+                    mission: "As an Animal Carcass Disposal Specialist, you perform a necessary and compassionate service. Your mission is to handle animal remains with respect and ensure they are disposed of in a way that protects public health and the environment. Your work helps prevent the spread of diseases and maintains sanitary conditions. May your professionalism bring dignity to this important task."
+                },
+                {
+                    name: "Sanitary Disposal Technician",
+                    tagline: "Ensure safe and clean disposal",
+                    icon: "fa-shield",
+                    responsibilities: [
+                        "Process and dispose of hazardous materials",
+                        "Follow strict safety and environmental protocols",
+                        "Operate specialized disposal equipment",
+                        "Maintain accurate disposal records"
+                    ],
+                    traits: [
+                        "Adherence to safety procedures",
+                        "Attention to detail",
+                        "Environmental awareness",
+                        "Responsible work ethic"
+                    ],
+                    mission: "As a Sanitary Disposal Technician, you are a guardian of public health and environmental safety. Your mission is to ensure that hazardous and potentially harmful materials are disposed of in a way that protects both people and the environment. Your careful work helps prevent contamination and ensures a safer world. May your dedication keep our communities protected."
+                },
+                {
+                    name: "Slaughterhouse Floor Worker",
+                    tagline: "Provide essential food resources",
+                    icon: "fa-cutlery",
+                    responsibilities: [
+                        "Process livestock for meat production",
+                        "Follow food safety and hygiene protocols",
+                        "Operate slaughtering equipment",
+                        "Maintain clean and sanitary work areas"
+                    ],
+                    traits: [
+                        "Physical stamina and strength",
+                        "Ability to work in a fast-paced environment",
+                        "Adherence to safety and hygiene standards",
+                        "Emotional resilience"
+                    ],
+                    mission: "As a Slaughterhouse Floor Worker, you play a vital role in the food supply chain. Your mission is to ensure that meat products are processed safely, hygienically, and humanely, providing essential food resources for communities. Your work helps feed people around the world. May your efforts ensure a safe and reliable food supply."
+                },
+                {
+                    name: "Public Restroom Attendant",
+                    tagline: "Maintain cleanliness and hygiene",
+                    icon: "fa-bath",
+                    responsibilities: [
+                        "Clean and sanitize public restrooms",
+                        "Restock supplies as needed",
+                        "Ensure restroom facilities are in working order",
+                        "Provide assistance to restroom users"
+                    ],
+                    traits: [
+                        "Attention to cleanliness and detail",
+                        "Customer service skills",
+                        "Reliability and punctuality",
+                        "Ability to work independently"
+                    ],
+                    mission: "As a Public Restroom Attendant, you contribute directly to public health and comfort. Your mission is to ensure that public restroom facilities are clean, sanitary, and well-maintained, providing a positive experience for users. Your work helps create a more pleasant and hygienic environment for everyone. May your efforts make public spaces more welcoming."
+                },
+                {
+                    name: "Intensive Care Nursing Aide",
+                    tagline: "Care for the most vulnerable",
+                    icon: "fa-user-md",
+                    responsibilities: [
+                        "Assist with patient care in intensive care units",
+                        "Monitor patient vital signs and condition",
+                        "Assist with medical procedures and treatments",
+                        "Provide emotional support to patients and families"
+                    ],
+                    traits: [
+                        "Compassion and empathy",
+                        "Ability to work under pressure",
+                        "Attention to detail",
+                        "Strong communication skills"
+                    ],
+                    mission: "As an Intensive Care Nursing Aide, you provide critical care to patients during their most vulnerable moments. Your mission is to assist medical professionals in delivering high-quality care, ensuring the comfort and well-being of patients in intensive care. Your compassion and dedication make a significant difference in the lives of those you care for. May your kindness bring comfort to those in need."
+                },
+                {
+                    name: "Funeral Hearse Driver",
+                    tagline: "Respectful transportation of the departed",
+                    icon: "fa-car",
+                    responsibilities: [
+                        "Transport deceased individuals to funeral homes or cemeteries",
+                        "Ensure respectful and dignified transportation",
+                        "Maintain hearse vehicles in clean condition",
+                        "Coordinate with funeral directors and families"
+                    ],
+                    traits: [
+                        "Professionalism and sensitivity",
+                        "Safe driving skills",
+                        "Reliability and punctuality",
+                        "Respect for cultural and religious practices"
+                    ],
+                    mission: "As a Funeral Hearse Driver, you provide an essential service during a difficult time for families. Your mission is to transport the deceased with dignity and respect, ensuring that final journeys are conducted with care and professionalism. Your compassionate service helps families find comfort during their time of grief. May your professionalism honor the memory of those you serve."
+                },
+                {
+                    name: "Mortuary Restorative Artist",
+                    tagline: "Restore dignity to the departed",
+                    icon: "fa-paint-brush",
+                    responsibilities: [
+                        "Perform embalming and restoration procedures",
+                        "Restore appearance for viewings and funerals",
+                        "Work with funeral directors and families",
+                        "Follow health and safety protocols"
+                    ],
+                    traits: [
+                        "Artistic and technical skills",
+                        "Compassion and sensitivity",
+                        "Attention to detail",
+                        "Emotional resilience"
+                    ],
+                    mission: "As a Mortuary Restorative Artist, you help families find closure by restoring the appearance of their loved ones. Your mission is to treat the deceased with dignity and respect, using your skills to create a natural and peaceful appearance for final viewings. Your compassionate work provides comfort to grieving families. May your artistry honor the memory of those you serve."
+                },
+                {
+                    name: "Funeral Director Assistant",
+                    tagline: "Support families during difficult times",
+                    icon: "fa-handshake-o",
+                    responsibilities: [
+                        "Assist with funeral arrangements and services",
+                        "Prepare deceased individuals for viewings",
+                        "Support grieving families with compassion",
+                        "Coordinate funeral logistics and details"
+                    ],
+                    traits: [
+                        "Compassion and empathy",
+                        "Strong organizational skills",
+                        "Excellent communication abilities",
+                        "Cultural sensitivity"
+                    ],
+                    mission: "As a Funeral Director Assistant, you provide vital support to families during one of the most difficult times in their lives. Your mission is to help coordinate funeral services, provide emotional support, and ensure that final wishes are honored with dignity and respect. Your compassionate service brings comfort to grieving families. May your kindness ease the pain of loss."
+                },
+                {
+                    name: "Pest Control Technician",
+                    tagline: "Protect homes and businesses from pests",
+                    icon: "fa-bug",
+                    responsibilities: [
+                        "Inspect properties for pest infestations",
+                        "Apply pest control treatments safely and effectively",
+                        "Advise clients on pest prevention measures",
+                        "Maintain accurate service records"
+                    ],
+                    traits: [
+                        "Attention to detail",
+                        "Knowledge of pest behavior and biology",
+                        "Safety consciousness",
+                        "Customer service skills"
+                    ],
+                    mission: "As a Pest Control Technician, you protect homes, businesses, and public spaces from the health risks and nuisances posed by pests. Your mission is to identify, control, and prevent pest infestations, ensuring safe and healthy environments for people. Your work helps maintain hygiene and prevent the spread of diseases. May your efforts keep our living and working spaces pest-free."
+                },
+                {
+                    name: "Medical Waste Handler",
+                    tagline: "Safely manage hazardous medical materials",
+                    icon: "fa-medkit",
+                    responsibilities: [
+                        "Collect and transport medical waste",
+                        "Follow strict safety and disposal protocols",
+                        "Ensure compliance with regulatory requirements",
+                        "Maintain clean and safe work areas"
+                    ],
+                    traits: [
+                        "Adherence to safety procedures",
+                        "Attention to detail",
+                        "Responsible work ethic",
+                        "Ability to handle sensitive materials"
+                    ],
+                    mission: "As a Medical Waste Handler, you play a critical role in protecting public health and the environment. Your mission is to ensure that medical waste is collected, transported, and disposed of safely and in compliance with regulations, preventing the spread of infections and environmental contamination. Your careful work helps keep our communities safe. May your dedication protect public health."
+                },
+                {
+                    name: "Sewage Sludge Processor",
+                    tagline: "Transform waste into resources",
+                    icon: "fa-filter",
+                    responsibilities: [
+                        "Process and treat sewage sludge",
+                        "Operate sludge treatment equipment",
+                        "Monitor treatment processes and quality",
+                        "Ensure compliance with environmental regulations"
+                    ],
+                    traits: [
+                        "Technical aptitude",
+                        "Environmental awareness",
+                        "Attention to detail",
+                        "Ability to work in industrial settings"
+                    ],
+                    mission: "As a Sewage Sludge Processor, you contribute to environmental sustainability by treating and processing sewage sludge. Your mission is to ensure that this waste is handled in an environmentally responsible manner, often transforming it into useful byproducts. Your work helps protect water resources and promote a cleaner environment. May your efforts contribute to a more sustainable future."
+                },
+                {
+                    name: "Wastewater Treatment Plant Operator",
+                    tagline: "Clean our water, protect our environment",
+                    icon: "fa-tint",
+                    responsibilities: [
+                        "Operate and maintain wastewater treatment equipment",
+                        "Monitor treatment processes and water quality",
+                        "Adjust treatment parameters as needed",
+                        "Ensure compliance with environmental regulations"
+                    ],
+                    traits: [
+                        "Technical and mechanical aptitude",
+                        "Attention to detail",
+                        "Environmental awareness",
+                        "Problem-solving skills"
+                    ],
+                    mission: "As a Wastewater Treatment Plant Operator, you are a guardian of our water resources. Your mission is to ensure that wastewater is treated effectively, removing pollutants and contaminants before it is returned to the environment. Your work protects water quality, aquatic life, and public health. May your efforts keep our water clean and our environment healthy."
+                },
+                {
+                    name: "Commercial Kitchen Deep Cleaner",
+                    tagline: "Keep commercial kitchens spotless",
+                    icon: "fa-cutlery",
+                    responsibilities: [
+                        "Clean and degrease commercial kitchen equipment",
+                        "Remove heavy grease and food residues",
+                        "Sanitize kitchen surfaces and appliances",
+                        "Follow health and safety regulations"
+                    ],
+                    traits: [
+                        "Physical stamina",
+                        "Attention to cleanliness and detail",
+                        "Knowledge of cleaning chemicals and methods",
+                        "Adherence to safety protocols"
+                    ],
+                    mission: "As a Commercial Kitchen Deep Cleaner, you ensure that restaurants and food establishments maintain high standards of cleanliness and hygiene. Your mission is to remove heavy grease and food residues, sanitize equipment, and help prevent the spread of foodborne illnesses. Your work contributes to safe and sanitary food preparation environments. May your efforts keep our food establishments clean and safe."
+                },
+                {
+                    name: "Pipe Grease Cleaner",
+                    tagline: "Keep pipes flowing freely",
+                    icon: "fa-plug",
+                    responsibilities: [
+                        "Clean and remove grease buildup from pipes",
+                        "Inspect and maintain plumbing systems",
+                        "Use specialized equipment for pipe cleaning",
+                        "Respond to plumbing emergencies"
+                    ],
+                    traits: [
+                        "Physical strength and agility",
+                        "Problem-solving skills",
+                        "Knowledge of plumbing systems",
+                        "Ability to work in confined spaces"
+                    ],
+                    mission: "As a Pipe Grease Cleaner, you ensure that plumbing systems function properly by removing grease and other blockages. Your mission is to keep pipes flowing freely, preventing backups and costly repairs. Your work helps maintain the functionality of homes, businesses, and public facilities. May your efforts keep our plumbing systems running smoothly."
+                }
+            ];
+            
+            // 表单提交处理
+            const birthdayForm = document.getElementById('birthday-form');
+            const infoForm = document.getElementById('info-form');
+            const errorMessage = document.getElementById('error-message');
+            
+            const welcomeSection = document.getElementById('welcome-section');
+            const infoSection = document.getElementById('info-section');
+            const loadingSection = document.getElementById('loading-section');
+            const resultSection = document.getElementById('result-section');
+            const certificateSection = document.getElementById('certificate-section');
+            
+            let userData = {};
+            
+            // 确保日期输入以YYYY/MM/DD格式显示
+            const birthdayYearInput = document.getElementById('birthday-year');
+            const birthdayMonthInput = document.getElementById('birthday-month');
+            const birthdayDayInput = document.getElementById('birthday-day');
+            
+            // 监听输入变化，确保只输入数字
+            [birthdayYearInput, birthdayMonthInput, birthdayDayInput].forEach(input => {
+                input.addEventListener('input', function() {
+                    this.value = this.value.replace(/[^0-9]/g, '');
+                });
+            });
+            
+            // 添加回车键跳转功能
+            birthdayYearInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    birthdayMonthInput.focus();
+                }
+            });
+            
+            birthdayMonthInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    birthdayDayInput.focus();
+                }
+            });
+            
+            birthdayDayInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    // 触发表单提交
+                    birthdayForm.dispatchEvent(new Event('submit'));
+                }
+            });
+            
+            birthdayForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const year = parseInt(birthdayYearInput.value);
+                const month = parseInt(birthdayMonthInput.value) - 1;
+                const day = parseInt(birthdayDayInput.value);
+                const birthday = new Date(year, month, day);
+                const today = new Date();
+                
+                // 验证日期是否有效
+                if (isNaN(birthday.getTime()) || birthday.getFullYear() !== year || birthday.getMonth() !== month || birthday.getDate() !== day) {
+                    errorMessage.textContent = 'Please enter a valid date.';
+                    errorMessage.classList.remove('hidden');
+                    return;
+                }
+                
+                // 计算年龄
+                let age = today.getFullYear() - birthday.getFullYear();
+                const monthDiff = today.getMonth() - birthday.getMonth();
+                
+                if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthday.getDate())) {
+                    age--;
+                }
+                
+                // 检查是否满18岁
+                if (age >= 18) {
+                    // 验证通过，显示信息输入页面
+                    welcomeSection.classList.add('hidden');
+                    infoSection.classList.remove('hidden');
+                    errorMessage.classList.add('hidden');
+                } else {
+                    // 验证失败，显示错误信息
+                    errorMessage.textContent = 'Sorry, you must be at least 18 years old to unlock your life career. Please visit again when you turn 18.';
+                    errorMessage.classList.remove('hidden');
+                }
+            });
+            
+            infoForm.addEventListener('submit', function(e) {
+                // 手动检查每个必填字段
+                const requiredFields = [
+                    { id: 'name', message: 'Please fill out this field.' },
+                    { id: 'birth-region', message: 'Please select a region.' },
+                    { id: 'id-code', message: 'Please fill out this field.' }
+                ];
+                
+                for (let field of requiredFields) {
+                    const element = document.getElementById(field.id);
+                    if (!element.value || element.value.trim() === '') {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        element.setCustomValidity(field.message);
+                        element.reportValidity();
+                        element.focus();
+                        return;
+                    }
+                }
+                
+                // 检查ID代码格式
+                const idCode = document.getElementById('id-code');
+                const idCodePattern = /^[0-9]{8}$/;
+                if (!idCodePattern.test(idCode.value)) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    idCode.setCustomValidity('Please match the requested format.');
+                    idCode.reportValidity();
+                    idCode.focus();
+                    return;
+                }
+                
+                e.preventDefault();
+                
+                // 收集用户信息
+                userData.name = document.getElementById('name').value;
+                userData.birthRegion = document.getElementById('birth-region').value;
+                userData.idCode = document.getElementById('id-code').value;
+                
+                // 显示加载页面
+                infoSection.classList.add('hidden');
+                loadingSection.classList.remove('hidden');
+                
+                // 模拟加载过程
+                const progressBar = document.getElementById('progress-bar');
+                const progressText = document.getElementById('progress-text');
+                let progress = 0;
+                
+                const interval = setInterval(function() {
+                    progress += Math.random() * 15;
+                    if (progress > 100) progress = 100;
+                    
+                    progressBar.style.width = progress + '%';
+                    progressText.textContent = Math.round(progress) + '%';
+                    
+                    if (progress === 100) {
+                        clearInterval(interval);
+                        
+                        // 随机选择一个职业
+                        const randomIndex = Math.floor(Math.random() * careers.length);
+                        userData.career = careers[randomIndex];
+                        
+                        // 延迟后显示结果页面
+                        setTimeout(function() {
+                            loadingSection.classList.add('hidden');
+                            resultSection.classList.remove('hidden');
+                            
+                            // 填充职业信息
+                            document.getElementById('career-name').textContent = userData.career.name;
+                            document.getElementById('career-tagline').textContent = userData.career.tagline;
+                            document.getElementById('career-icon').className = 'fa ' + userData.career.icon + ' text-starwars-yellow text-5xl';
+                            
+                            // 填充用户信息
+                            document.getElementById('user-name').textContent = userData.name;
+                            document.getElementById('user-id').textContent = userData.idCode;
+                            
+                            // 填充核心职责
+                            const responsibilitiesList = document.getElementById('core-responsibilities');
+                            responsibilitiesList.innerHTML = '';
+                            userData.career.responsibilities.forEach(function(resp) {
+                                const li = document.createElement('li');
+                                li.className = 'flex items-start';
+                                li.innerHTML = '<i class="fa fa-check-circle text-starwars-yellow mr-2 mt-1"></i><span>' + resp + '</span>';
+                                responsibilitiesList.appendChild(li);
+                            });
+                            
+                            // 填充适配特质
+                            const traitsList = document.getElementById('adaptive-traits');
+                            traitsList.innerHTML = '';
+                            userData.career.traits.forEach(function(trait) {
+                                const li = document.createElement('li');
+                                li.className = 'flex items-start';
+                                li.innerHTML = '<i class="fa fa-star text-starwars-yellow mr-2 mt-1"></i><span>' + trait + '</span>';
+                                traitsList.appendChild(li);
+                            });
+                            
+                            document.getElementById('professional-mission').textContent = userData.career.mission;
+                        }, 1000);
+                    }
+                }, 300);
+            });
+            
+            // 按钮事件处理
+            document.getElementById('save-btn').addEventListener('click', async function() {
+                try {
+                    // 显示加载提示
+                    const originalText = document.getElementById('save-btn').innerHTML;
+                    document.getElementById('save-btn').innerHTML = '<i class="fa fa-spinner fa-spin mr-2"></i>Generating PDF...';
+                    
+                    // 获取结果页面容器
+                    const resultSection = document.getElementById('result-section');
+                    
+                    // 使用html2canvas将结果页面转换为图片
+                    const canvas = await html2canvas(resultSection, {
+                        backgroundColor: '#000000',
+                        scale: 2,
+                        logging: false,
+                        useCORS: true,
+                        windowWidth: resultSection.scrollWidth,
+                        windowHeight: resultSection.scrollHeight
+                    });
+                    
+                    // 获取图片数据
+                    const imgData = canvas.toDataURL('image/png');
+                    
+                    // 创建PDF文档（横向）
+                    const { jsPDF } = window.jspdf;
+                    const pdf = new jsPDF('l', 'mm', 'a4');
+                    
+                    // 计算PDF尺寸（不留边距）
+                    const pdfWidth = pdf.internal.pageSize.getWidth();
+                    const pdfHeight = pdf.internal.pageSize.getHeight();
+                    const imgWidth = canvas.width;
+                    const imgHeight = canvas.height;
+                    
+                    // 计算缩放比例，让图片完全占满PDF页面
+                    const ratio = Math.max(pdfWidth / imgWidth, pdfHeight / imgHeight);
+                    const scaledWidth = imgWidth * ratio;
+                    const scaledHeight = imgHeight * ratio;
+                    
+                    // 计算居中位置
+                    const imgX = (pdfWidth - scaledWidth) / 2;
+                    const imgY = (pdfHeight - scaledHeight) / 2;
+                    
+                    // 添加图片到PDF（完全占满，不留边距）
+                    pdf.addImage(imgData, 'PNG', imgX, imgY, scaledWidth, scaledHeight);
+                    
+                    // 保存PDF文件
+                    const fileName = `Career_Report_${userData.name.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.pdf`;
+                    pdf.save(fileName);
+                    
+                    // 恢复按钮文本
+                    document.getElementById('save-btn').innerHTML = originalText;
+                    
+                    alert('职业报告已成功保存为PDF！');
+                } catch (error) {
+                    console.error('Error generating PDF:', error);
+                    alert('生成PDF失败，请重试。');
+                    document.getElementById('save-btn').innerHTML = '<i class="fa fa-download mr-2"></i>Save Results';
+                }
+            });
+            
+            document.getElementById('share-btn').addEventListener('click', async function() {
+                try {
+                    // 显示加载提示
+                    const originalText = document.getElementById('share-btn').innerHTML;
+                    document.getElementById('share-btn').innerHTML = '<i class="fa fa-spinner fa-spin mr-2"></i>Generating Image...';
+                    
+                    // 获取结果页面容器
+                    const resultSection = document.getElementById('result-section');
+                    
+                    // 使用html2canvas将结果页面转换为图片
+                    const canvas = await html2canvas(resultSection, {
+                        backgroundColor: '#000000',
+                        scale: 2,
+                        logging: false,
+                        useCORS: true,
+                        windowWidth: resultSection.scrollWidth,
+                        windowHeight: resultSection.scrollHeight
+                    });
+                    
+                    // 获取图片数据
+                    const imgData = canvas.toDataURL('image/png');
+                    
+                    // 创建下载链接
+                    const a = document.createElement('a');
+                    a.href = imgData;
+                    a.download = `Career_${userData.name.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.png`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    
+                    // 恢复按钮文本
+                    document.getElementById('share-btn').innerHTML = originalText;
+                    
+                    alert('职业结果图片已保存！\n\n现在您可以：\n1. 打开微信，发送这张图片给朋友\n2. 打开WhatsApp，发送这张图片给联系人\n3. 分享到其他社交媒体');
+                } catch (error) {
+                    console.error('Error generating image:', error);
+                    alert('生成图片失败，请重试。');
+                    document.getElementById('share-btn').innerHTML = '<i class="fa fa-share-alt mr-2"></i>Share to Planetary Social Platform';
+                }
+            });
+            
+            document.getElementById('certificate-btn').addEventListener('click', function() {
+                resultSection.classList.add('hidden');
+                certificateSection.classList.remove('hidden');
+                
+                // 填充证书信息
+                document.getElementById('cert-name').textContent = userData.name;
+                const today = new Date();
+                const year = today.getFullYear();
+                const month = String(today.getMonth() + 1).padStart(2, '0');
+                const day = String(today.getDate()).padStart(2, '0');
+                document.getElementById('cert-date').textContent = `${year}/${month}/${day}`;
+                document.getElementById('cert-career').textContent = userData.career.name;
+                document.getElementById('cert-id').textContent = 'Certificate No.: PLC-' + new Date().getFullYear() + '-' + Math.floor(Math.random() * 90000 + 10000);
+            });
+            
+            document.getElementById('download-cert-btn').addEventListener('click', function() {
+                alert('Certificate is downloading...');
+                // 这里可以添加实际的下载功能
+            });
+            
+            document.getElementById('back-to-result-btn').addEventListener('click', function() {
+                certificateSection.classList.add('hidden');
+                resultSection.classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
